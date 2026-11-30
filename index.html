@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Películas de Studio Ghibli</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="css/archivo.css">
+  <script defer src="js/archivo.js"></script>
+</head>
+<body>
+  <header class="hero"><div class="hero-body container">
+    <h1 class="title">Películas de Studio Ghibli</h1>
+    <p class="subtitle">Busca una película por título o descubre qué películas dirigió cada director.</p>
+  </div></header>
+  <main class="section container">
+    <form id="filtros" class="box" aria-label="Filtros de películas">
+      <div class="columns is-align-items-flex-end">
+        <div class="column is-half"><label class="label" for="buscar">Buscar por título</label>
+          <div class="field has-addons"><div class="control is-expanded"><input class="input" id="buscar" type="search" placeholder="Ej. Totoro o Ponyo"></div>
+          <div class="control"><button class="button is-primary" type="submit">Buscar</button></div></div>
+        </div>
+        <div class="column"><label class="label" for="director">Director</label><div class="select is-fullwidth"><select id="director"><option value="">Todos</option></select></div></div>
+        <div class="column"><button id="limpiar" class="button is-light is-fullwidth" type="reset">Limpiar filtros</button></div>
+      </div>
+    </form>
+    <p id="estado" role="status"></p>
+    <button hidden id="reintentar" class="button mb-4">Reintentar</button>
+    <div class="fixed-grid has-2-cols-mobile has-4-cols-desktop"><div class="grid" id="peliculas"></div></div>
+    <nav id="paginas" class="mt-5" aria-label="Páginas de películas" hidden>
+      <button id="anterior" class="button">Anterior</button><span id="indicador" aria-live="polite"></span><button id="siguiente" class="button">Siguiente</button>
+    </nav>
+  </main>
+  <footer class="footer has-text-centered">Yeraldin Yexalen · Datos de <a href="https://ghibliapi.vercel.app/">Studio Ghibli API</a></footer>
+  <template id="tarjeta"><article class="card">
+    <div class="portada"><img alt="" loading="lazy"><span hidden>Imagen no disponible</span></div>
+    <div class="card-content"><h2 class="title is-5 mb-3"></h2><div class="tags"><span class="tag is-success is-light estreno"></span><span class="tag minutos"></span></div>
+      <p>Dirección: <strong class="direccion"></strong></p><p>Puntuación: <span class="nota"></span></p>
+    </div>
+  </article></template>
+</body>
+</html>
