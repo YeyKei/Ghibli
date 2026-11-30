@@ -1,23 +1,19 @@
 # Registro de uso de IA
 
-## 1. Explorador de películas
+# Solicitud
+«¿Me ayudas con el filtro de director? Quiero que al cambiar de director se vuelva a mostrar la primera página de resultados. ¿Dónde pongo pagina = 1?»
 
-**Solicitud.** Adaptar el ejercicio de la Pokédex a otra API pública con Bulma y documentar dos endpoints, el JSON y las reglas de uso. Se adjuntó la guía de la actividad.
+# Resultado
+pagina = 1 va dentro de aplicarFiltros(), justo después de filtrar las películas y antes de llamar a mostrarPagina().
 
-**Resultado.** Con ayuda de IA se prepararon la página, la ficha de la API y las capturas. Se eligió Studio Ghibli. Cada tarjeta muestra el título, el año, el director, la duración y la puntuación. La lista ya incluye estos datos, así que basta consultar /films una vez.
+# Prueba para comprobarlo
+Ir a la página 2, elegir un director y revisar que el indicador vuelva a «Página 1» y que las tarjetas muestren películas de ese director.
 
-**Pruebas.** En Edge, la pestaña Red mostró una petición a /films con estado 200 y se cargaron 22 películas. Con datos de esa respuesta se comprobó que el grid muestra dos columnas en celular y cuatro en escritorio. Buscar «totoro» dejó una película. Una búsqueda sin coincidencias mostró el aviso. Restablecer recuperó las 22 tarjetas desde la caché. También se probó el botón Reintentar después de simular un error de conexión.
+# Solicitud
+«¿Cómo hago para que, si busco una película que no existe, salga un mensajito? Ahorita se queda vacío y parece que no cargó».
 
-## 2. Edición y entrega
+# Resultado
+En mostrarPagina(), si la búsqueda devuelve cero películas, se muestra el mensaje «No se encontraron películas con esos filtros» y se ocultan los botones de paginación.
 
-**Solicitudes.** Abrir el proyecto en Visual Studio Code, usar un estilo sencillo y reunir únicamente lo que pide el profesor.
-
-**Cambios.** Se abrió la carpeta en VS Code, se ordenó el código para facilitar su lectura y se acortó este registro. La entrega reúne la página, el PDF y las capturas de celular, escritorio y Red.
-
-## Revisión del explorador
-
-Solicitud: revisar la página y el código del explorador de Rick and Morty y adaptar la presentación a Studio Ghibli.
-
-Resultado: se cambió el diseño a tarjetas con imágenes de las películas, buscador por título, selector de director y botones Anterior y Siguiente. Las películas se reparten en páginas de ocho. La lista queda en caché para buscar o cambiar de página.
-
-Comprobación: se abrió la nueva página en Edge, se consultó /films y se revisaron la búsqueda, la paginación y las vistas de dos y cuatro columnas.
+# Prueba
+Buscar zzzzz para ver el aviso. Después, pulsar Limpiar filtros y comprobar que vuelvan a aparecer las películas.
